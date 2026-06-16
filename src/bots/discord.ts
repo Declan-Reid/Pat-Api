@@ -118,7 +118,7 @@ client.on(Events.InteractionCreate, async interaction => {
 			}
 		} catch (error) {
 			console.error('Error fetching or processing the image:', error);
-			await interaction.reply({ content: 'Error fetching or processing the image. Please ensure the URL is valid and points to a supported image format (png/jpg/gif/webp).' });
+			await interaction.followUp({ content: 'Error fetching or processing the image. Please ensure the URL is valid and points to a supported image format (png/jpg/gif/webp).' });
 			return;
 		}
 			// Reply with the petted image as an attachment
