@@ -19,14 +19,13 @@ app.get('/bot', async (req, res) => {
 app.get('/discord/:id.gif', async (req, res) => {
     const userId = req.params.id;
     const delay = typeof req.query.delay === 'string' ? parseInt(req.query.delay) : 20;
-    const circle = req.query.circle === 'true';
     try {
         const user = await client.users.fetch(userId);
         console.log(`[Website] Fetched: discord user ${user.tag} (${user.id})`);
 
         // Now we pet their pfp
         const avatarUrl = user.displayAvatarURL({ extension: 'png', size: 512 });
-        console.log(`[Website] Debug: ${userId} | delay=${delay} | circle=${circle} | avatarUrl=${avatarUrl}`);
+        console.log(`[Website] Debug: ${userId} | delay=${delay} | avatarUrl=${avatarUrl}`);
         const petGif = await petPetGif(avatarUrl, { resolution: 128, delay: delay, backgroundColor: null });
 
         // Now we respond with the gif
