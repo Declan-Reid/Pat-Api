@@ -13,7 +13,15 @@ app.get('/', (req, res) => {
 });
 
 app.get('/bot', async (req, res) => {
-    res.send(`Bot is logged in as ${client.user?.tag}`);
+    res.json({
+        discord: {
+            tag: client.user?.tag,
+            username: client.user?.username,
+            discriminator: client.user?.discriminator,
+
+            status: client.isReady() ? 'online' : 'offline'
+        },
+    });
 });
 
 app.get('/discord/:id.gif', async (req, res) => {
@@ -32,7 +40,7 @@ app.get('/discord/:id.gif', async (req, res) => {
         res.setHeader('Content-Type', 'image/gif');
         res.send(petGif);
     } catch (error) {
-        console.error(`[Website] Error fetching: Discord user (${userId})`, error);
+        console.error(`[Website] Error fetching: Discord user (${userId}): ${error}`);
         res.status(404).json({ error: 'User not found, probably...' });
         return;
     }
